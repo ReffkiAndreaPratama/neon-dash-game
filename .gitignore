@@ -1,6 +1,8 @@
 # Godot
 .godot/
+.import/
 *.import
+export.cfg
 
 # Build output
 build/

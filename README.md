@@ -1,123 +1,131 @@
 # Neon Dash
 
-Endless runner arcade bertema synthwave: lari di jalanan kota neon, lompat dan double jump melewati turret, mobil, dan truk polisi, sambil mengumpulkan kristal energi. Dibuat sebagai prototipe game jam dengan Godot 4.7, target HTML5 supaya langsung bisa dimainkan di HP lewat browser.
+![Godot](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godotengine&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Android%20%7C%20Desktop-lightgrey)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-![Judul](docs/screenshot-title.png)
+A synthwave-themed endless runner arcade game: run through neon city streets, jump and double-jump over turrets, cars and police trucks while collecting energy crystals. Built as a game-jam prototype with Godot 4.7, targeting HTML5 so it can be played right away on a phone through the browser.
+
+![Title](docs/screenshot-title.png)
 ![Gameplay](docs/screenshot-gameplay.png)
 
-## Fitur
+## Features
 
-- Endless runner satu tombol: tap / klik / spasi untuk lompat, tap lagi di udara untuk double jump.
-- Kecepatan & skor naik seiring waktu, skor terbaik tersimpan (`user://neon_dash.cfg`).
-- Rintangan variatif: turret, turret ganda, mobil, dan truk polisi plus kristal bonus.
-- Power-up shield langka (menahan satu tabrakan) dan combo kristal (x2..x5) untuk skor lebih besar.
-- Banner "SPEED UP!" tiap 250 poin.
-- Tombol pause dan mute di layar (ramah HP), plus shortcut keyboard.
-- Karakter beranimasi (lari, lompat, hurt) dan ledakan saat kalah.
-- Efek juice: squash & stretch, partikel, screen shake, kilatan layar, floating score.
-- Musik latar synthwave prosedural (bass oktaf, pad akor, arpeggio) yang bisa di-mute.
-- SFX prosedural (dibuat saat runtime, tanpa file audio).
-- Latar kota neon berparalaks dari pixel-art "Warped City" + matahari bergaris dan grid lantai.
-- Layout vertikal 480x800 dengan stretch `canvas_items`, aman untuk layar HP berbagai rasio.
-- Pause otomatis saat jendela kehilangan fokus; tombol P / Esc untuk pause manual.
+- One-button endless runner: tap / click / space to jump, tap again in the air to double jump.
+- Speed and score increase over time; best score is saved (`user://neon_dash.cfg`).
+- Varied obstacles: turrets, double turrets, cars and police trucks, plus bonus crystals.
+- Rare shield power-up (absorbs one hit) and crystal combo (x2..x5) for bigger scores.
+- "SPEED UP!" banner every 250 points.
+- On-screen pause and mute buttons (mobile-friendly), plus keyboard shortcuts.
+- Animated character (run, jump, hurt) and an explosion when you lose.
+- Juice effects: squash & stretch, particles, screen shake, screen flash, floating score.
+- Procedural synthwave background music (octave bass, chord pad, arpeggio) that can be muted.
+- Procedural SFX (generated at runtime, no audio files).
+- Parallax neon city background from the "Warped City" pixel art, plus a striped sun and floor grid.
+- Vertical 480x800 layout with `canvas_items` stretch, safe for many phone aspect ratios.
+- Automatic pause when the window loses focus; P / Esc for manual pause.
 
-## Kontrol
+## Controls
 
-| Aksi | Kontrol |
+| Action | Control |
 | --- | --- |
-| Lompat / mulai / retry | Tap layar, klik kiri, Spasi, Enter, W, Panah Atas |
-| Double jump | Tap lagi saat di udara |
-| Lompat pendek | Lepas tombol lebih cepat |
-| Pause | Tombol ⏸ di kiri atas, P, atau Esc |
-| Mute | Tombol ♪ di kiri atas atau M |
+| Jump / start / retry | Tap the screen, left click, Space, Enter, W, Up arrow |
+| Double jump | Tap again while in the air |
+| Short jump | Release the button sooner |
+| Pause | ⏸ button (top left), P or Esc |
+| Mute | ♪ button (top left) or M |
 
-## Menjalankan
+## Running
 
-1. Buka Godot 4.7, pilih **Import**, lalu pilih `neon-dash/project.godot`.
-2. Tekan **F5**.
+1. Open Godot 4.7, choose **Import**, then select `neon-dash/project.godot`.
+2. Press **F5**.
 
-Atau dari terminal:
+Or from the terminal:
 
 ```powershell
 godot --path neon-dash
 ```
 
-### Mode demo (opsional)
+### Demo mode (optional)
 
-Berguna untuk merekam trailer atau menguji gameplay secara otomatis:
+Useful for recording a trailer or testing gameplay automatically:
 
 ```powershell
-godot --path neon-dash -- --demo      # bot bermain otomatis (tidak pernah mati)
-godot --path neon-dash -- --demo-die  # bot pasif, mati di rintangan pertama
+godot --path neon-dash -- --demo      # the bot plays automatically (never dies)
+godot --path neon-dash -- --demo-die  # passive bot, dies at the first obstacle
 ```
 
-## Struktur Proyek
+## Project structure
 
 ```
 neon-dash/
-├─ project.godot          # setting proyek (480x800, GL Compatibility, filter nearest)
+├─ project.godot          # project settings (480x800, GL Compatibility, nearest filter)
 ├─ icon.svg
-├─ scenes/main.tscn       # scene utama (hanya Node2D + script)
-├─ assets/warped-city/    # aset pixel-art CC0 dari ansimuz (lihat Kredit)
-│  ├─ bg/                 # lapisan langit & gedung untuk parallax
-│  ├─ player/             # animasi lari, lompat, hurt
-│  ├─ enemies/            # turret, drone, ledakan
-│  ├─ vehicles/           # mobil & truk polisi
-│  ├─ fx/                 # kristal (proyektil neon)
-│  └─ LICENSE.txt         # lisensi asli dari pembuat aset
+├─ scenes/main.tscn       # main scene (just a Node2D + script)
+├─ assets/warped-city/    # CC0 pixel-art assets from ansimuz (see Credits)
+│  ├─ bg/                 # sky & building layers for parallax
+│  ├─ player/             # run, jump, hurt animations
+│  ├─ enemies/            # turret, drone, explosion
+│  ├─ vehicles/           # cars & police truck
+│  ├─ fx/                 # crystals (neon projectile)
+│  └─ LICENSE.txt         # original license from the asset author
 └─ scripts/
-   ├─ main.gd             # game loop, spawn, skor, input, save, demo bot
-   ├─ player.gd           # gerak, gravity, lompat, double jump, animasi karakter
-   ├─ obstacle.gd         # rintangan berbasis sprite + hitbox
-   ├─ coin.gd             # kristal bonus
-   ├─ background.gd       # parallax kota + langit & grid lantai
-   ├─ hud.gd              # seluruh UI (judul, HUD, game over, pause)
-   └─ sfx.gd              # synthesizer SFX sederhana
+   ├─ main.gd             # game loop, spawning, score, input, save, demo bot
+   ├─ player.gd           # movement, gravity, jump, double jump, character animation
+   ├─ obstacle.gd         # sprite-based obstacle + hitbox
+   ├─ coin.gd             # bonus crystal
+   ├─ background.gd       # city parallax + sky & floor grid
+   ├─ hud.gd              # all UI (title, HUD, game over, pause)
+   └─ sfx.gd              # simple SFX synthesizer
 ```
 
-## Kredit Aset
+## Asset credits
 
-- **Warped City** oleh [ansimuz](https://ansimuz.itch.io) - lisensi **CC0** (public domain), diunduh dari OpenGameArt.
-  Karakter, gedung, kendaraan, turret, drone, dan efek ledakan memakai aset ini. Kredit tidak wajib untuk CC0, tapi tetap kami cantumkan. Teks lisensi asli ada di `assets/warped-city/LICENSE.txt`.
-- Matahari bergaris, gradasi langit, bintang, dan grid lantai digambar lewat kode.
-- SFX disintesis prosedural saat runtime; font UI memakai font bawaan Godot.
+- **Warped City** by [ansimuz](https://ansimuz.itch.io) - **CC0** license (public domain), downloaded from OpenGameArt.
+  Characters, buildings, vehicles, turrets, drones and explosion effects use this asset. Credit is not required for CC0, but we include it anyway. The original license text is in `assets/warped-city/LICENSE.txt`.
+- The striped sun, sky gradient, stars and floor grid are drawn in code.
+- SFX are synthesized procedurally at runtime; the UI font is Godot's built-in font.
 
-## Build Web (HTML5)
+## Web build (HTML5)
 
-Export template untuk web belum terpasang di komputer ini, jadi langkah ini perlu dilakukan sekali:
+Web export templates are not installed on this computer, so this has to be done once:
 
-1. Unduh **Export Templates** untuk Godot 4.7.2 (dari godotengine.org atau editor: **Editor > Manage Export Templates**).
-2. Ekstrak sehingga muncul file `%APPDATA%\Godot\export_templates\4.7.2.stable\web_release.zip`
-   (Windows: `C:\Users\<nama>\AppData\Roaming\Godot\export_templates\4.7.2.stable\`).
-3. Di editor: **Project > Export > Add... > Web**, lalu **Export Project** ke folder `build/web`.
-4. Hasilnya: `index.html`, `index.pck`, `index.wasm`, `index.js`, `index.audio.worklet.js`, dst.
+1. Download **Export Templates** for Godot 4.7.2 (from godotengine.org or the editor: **Editor > Manage Export Templates**).
+2. Extract them so that `%APPDATA%\Godot\export_templates\4.7.2.stable\web_release.zip` exists
+   (Windows: `C:\Users\<name>\AppData\Roaming\Godot\export_templates\4.7.2.stable\`).
+3. In the editor: **Project > Export > Add... > Web**, then **Export Project** to the `build/web` folder.
+4. Result: `index.html`, `index.pck`, `index.wasm`, `index.js`, `index.audio.worklet.js`, etc.
 
-Catatan: preset Web di proyek ini sengaja **tanpa thread support**, supaya tidak butuh header COOP/COEP dan bisa langsung jalan di itch.io. Untuk menguji hasil export secara lokal, jalankan `build/web` lewat server HTTP (bukan `file://`), misalnya `python -m http.server`.
+Note: the Web preset in this project intentionally has **no thread support**, so it does not need COOP/COEP headers and runs directly on itch.io. To test the export locally, serve `build/web` over HTTP (not `file://`), for example with `python -m http.server`.
 
-## Publish ke itch.io
+## Publish to itch.io
 
-1. Zip **isi** folder `build/web` (bukan foldernya), sehingga `index.html` ada di root zip.
-2. Di itch.io: **Create new project**, isi judul, lalu upload zip tadi.
-3. Pilih **Kind of project: HTML**, centang **This file will be played in the browser**.
-4. **Embed options**: atur ukuran viewport misalnya `480 x 800` dan centang fullscreen button.
-5. Isi cover image, screenshot (`docs/`), tag `godot`, `arcade`, `endless-runner`, lalu publish.
+1. Zip the **contents** of `build/web` (not the folder itself), so that `index.html` is at the root of the zip.
+2. On itch.io: **Create new project**, fill in the title, then upload the zip.
+3. Choose **Kind of project: HTML** and check **This file will be played in the browser**.
+4. **Embed options**: set the viewport size, for example `480 x 800`, and check the fullscreen button.
+5. Add a cover image, screenshots (`docs/`), the tags `godot`, `arcade`, `endless-runner`, then publish.
 
-Alternatif lewat CLI (butuh [butler](https://itch.io/docs/butler/) + API key itch.io):
+Alternative via the CLI (requires [butler](https://itch.io/docs/butler/) + an itch.io API key):
 
 ```powershell
 butler push build/web.zip <username>/neon-dash:html5
 ```
 
-## Tuning Gameplay
+## Gameplay tuning
 
-Semua angka ada di dua file:
+All numbers live in two files:
 
-- `scripts/main.gd`: `BASE_SPEED`, `MAX_SPEED`, `SPEED_GAIN`, pola spawn dan jarak antar rintangan.
+- `scripts/main.gd`: `BASE_SPEED`, `MAX_SPEED`, `SPEED_GAIN`, spawn patterns and obstacle spacing.
 - `scripts/player.gd`: `GRAVITY`, `JUMP_VELOCITY`, `DOUBLE_JUMP_VELOCITY`.
 
-## Ide Pengembangan Lanjutan
+## Ideas for future development
 
-- Power-up: magnet kristal, shield, slow-motion.
-- Variasi tema latar (hutan neon, kota siber) yang berganti tiap 500 poin.
-- Musik synthwave loop dan leaderboard lokal.
-- Daily seed / mode tantangan.
+- Power-ups: crystal magnet, shield, slow motion.
+- Background theme variants (neon forest, cyber city) switching every 500 points.
+- Synthwave music loop and a local leaderboard.
+- Daily seed / challenge mode.
+
+## License
+
+MIT - see [LICENSE](LICENSE). Third-party assets keep their own licenses (see Credits).
