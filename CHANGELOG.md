@@ -4,6 +4,12 @@ All notable changes to Neon Dash are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-06
+
+### Added
+
+- `ITCH_PAGE.md` with the text for the itch.io page.
+
 ## [0.1.1] - 2026-12-06
 
 ### Added
